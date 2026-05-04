@@ -1,7 +1,7 @@
 <h2>施設一覧</h2>
 
 <div class="mb-3">
-  <%= form_with url: rooms_path, method: :get, local: true do %>
+  <%= form_with url: search_rooms_path, method: :get, local: true do %>
     <div>
       <%= select_tag :area,
         options_for_select([["東京", "東京"], ["大阪", "大阪"], ["京都", "京都"], ["札幌", "札幌"]], params[:area]),
@@ -19,7 +19,6 @@
 </div>
 
 <p><%= link_to "施設登録", new_room_path %></p>
-<p>検索結果：<%= @rooms.count %>件</p>
 
 <% @rooms.each do |room| %>
   <div>

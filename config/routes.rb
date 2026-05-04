@@ -4,6 +4,9 @@ Rails.application.routes.draw do
   resources :users, only: [:new, :create, :show, :edit, :update]
 
   resources :rooms do
+    collection do
+      get :search
+    end
     resources :reservations, only: [:new, :create] do
       collection do
         post :confirm

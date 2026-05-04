@@ -5,5 +5,11 @@
 <p>料金: ¥<%= @room.price %>/日</p>
 <p>住所: <%= @room.address %></p>
 
+<% if @room.image_name.present? %>
+  <%= image_tag "/uploads/rooms/#{@room.image_name}", width: 300 %>
+<% end %>
+
 <p><%= link_to "予約する", new_room_reservation_path(@room) %></p>
 <p><%= link_to "戻る", rooms_path %></p>
+<p><%= link_to "編集", edit_room_path(@room) %></p>
+<p><%= button_to "削除", room_path(@room), method: :delete, data: { turbo_confirm: "削除しますか？" } %></p>

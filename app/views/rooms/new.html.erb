@@ -10,7 +10,7 @@
   </div>
 <% end %>
 
-<%= form_with model: @room, local: true do |f| %>
+<%= form_with model: @room, local: true, multipart: true do |f| %>
   <div>
     <%= f.label :name, "施設名" %><br>
     <%= f.text_field :name %>
@@ -29,6 +29,11 @@
   <div>
     <%= f.label :address, "住所" %><br>
     <%= f.text_field :address %>
+  </div>
+
+  <div>
+    <%= f.label :image, "施設画像" %><br>
+    <%= f.file_field :image %>
   </div>
 
   <div>
