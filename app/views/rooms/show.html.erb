@@ -1,0 +1,8 @@
+<h2>施設詳細</h2>
+
+<p>施設名: <%= @room.name %></p>
+<p>施設詳細: <%= @room.description %></p>
+<p>料金: ¥<%= @room.price %>/日</p>
+<p>住所: <%= @room.address %></p>
+
+<p><%= link_to "戻る", rooms_path %></p>
