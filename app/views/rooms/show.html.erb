@@ -5,4 +5,5 @@
 <p>料金: ¥<%= @room.price %>/日</p>
 <p>住所: <%= @room.address %></p>
 
+<p><%= link_to "予約する", new_room_reservation_path(@room) %></p>
 <p><%= link_to "戻る", rooms_path %></p>
