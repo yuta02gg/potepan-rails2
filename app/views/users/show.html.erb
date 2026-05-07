@@ -1,6 +1,11 @@
 <h2 class="page-title">マイページ</h2>
 
 <div class="card">
+  <% if current_user.image_name.present? %>
+    <%= image_tag "/uploads/users/#{current_user.image_name}", class: "header-avatar" %>
+  <% else %>
+    <%= image_tag "/uploads/users/default-avatar-7a6cbfd7993e89f24bfc888f4a035a83c6f1428b8bdc47eed9095f2799a40153.png", class: "header-avatar" %>
+  <% end %>
   <p><strong>名前:</strong> <%= @user.name %></p>
   <p><strong>メールアドレス:</strong> <%= @user.email %></p>
   <p><strong>パスワード:</strong> *********</p>

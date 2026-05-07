@@ -1,5 +1,15 @@
 <h2>予約登録</h2>
 
+<% if @reservation.errors.any? %>
+  <div class="error-box">
+    <ul>
+      <% @reservation.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
 <p><%= @room.name %></p>
 <p>¥<%= @room.price %>/日</p>
 

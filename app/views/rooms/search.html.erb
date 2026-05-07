@@ -4,10 +4,25 @@
 
 <% @rooms.each do |room| %>
   <div>
-    <h3><%= link_to room.name, room_path(room) %></h3>
-    <p><%= room.address %></p>
-    <p><%= room.description %></p>
+
+    <% if room.image_name.present? %>
+      <%= image_tag "/uploads/rooms/#{room.image_name}", width: 250 %>
+    <% else %>
+      <%= image_tag "/uploads/rooms/ffd84e7376b87ff3f5bca0ea1695fc2e_5dffb34b69834ccf0c93d50d959bab16_rooms.png", width: 300 %>
+    <% end %>
+
+    <h3><%= room.name %></h3>
+
+    <p>住所: <%= room.address %></p>
+
+    <p>紹介: <%= room.description %></p>
+
     <p>¥<%= room.price %>/日</p>
+
+    <p>
+      <%= link_to "施設詳細", room_path(room) %>
+    </p>
+
   </div>
 
   <hr>

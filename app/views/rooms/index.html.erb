@@ -2,19 +2,26 @@
 
 <div class="card">
   <%= form_with url: search_rooms_path, method: :get, local: true do %>
+
     <div>
       <%= select_tag :area,
-        options_for_select([["東京", "東京"], ["大阪", "大阪"], ["京都", "京都"], ["札幌", "札幌"]], params[:area]),
+        options_for_select(
+          [["東京", "東京"], ["大阪", "大阪"], ["京都", "京都"], ["札幌", "札幌"]],
+          params[:area]
+        ),
         include_blank: "エリアを選択" %>
     </div>
 
     <div>
-      <%= text_field_tag :keyword, params[:keyword], placeholder: "施設名・施設詳細で検索" %>
+      <%= text_field_tag :keyword,
+        params[:keyword],
+        placeholder: "施設名・施設詳細で検索" %>
     </div>
 
     <div>
       <%= submit_tag "検索" %>
     </div>
+
   <% end %>
 </div>
 
@@ -23,21 +30,43 @@
 </div>
 
 <% if @rooms.any? %>
+
   <div class="room-list">
+
     <% @rooms.each do |room| %>
+
       <div class="room-card">
+
+        <% if room.image_name.present? %>
+
+          <%= image_tag "/uploads/rooms/#{room.image_name}", width: 300 %>
+
+        <% else %>
+
+          <%= image_tag "/uploads/rooms/ffd84e7376b87ff3f5bca0ea1695fc2e_5dffb34b69834ccf0c93d50d959bab16_rooms.png", width: 300 %>
+
+        <% end %>
+
         <p class="card-title">
           <%= link_to room.name, room_path(room) %>
         </p>
 
         <p><%= room.description %></p>
+
         <p>¥<%= room.price %>/日</p>
+
         <p><%= room.created_at.strftime("%Y/%m/%d") %></p>
+
       </div>
+
     <% end %>
+
   </div>
+
 <% else %>
+
   <div class="card">
     <p>施設がありません</p>
   </div>
+
 <% end %>

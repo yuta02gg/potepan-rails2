@@ -1,7 +1,7 @@
 class RoomsController < ApplicationController
 
   before_action :authenticate_user, except: [:search, :show]
-  
+
   def index
     @rooms = current_user.rooms
   end
@@ -28,7 +28,6 @@ class RoomsController < ApplicationController
 
   def create
     @room = current_user.rooms.new(room_params)
-    Rails.logger.debug params[:room][:image].inspect
 
     if params[:room][:image].present?
       image = params[:room][:image]
@@ -74,6 +73,6 @@ class RoomsController < ApplicationController
   private
 
   def room_params
-    params.require(:room).permit(:name, :description, :price, :address)
+    params.require(:room).permit(:name, :description, :price, :address, :image)
   end
 end
