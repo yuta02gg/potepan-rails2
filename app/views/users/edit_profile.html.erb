@@ -1,0 +1,40 @@
+<h2 class="page-title">プロフィール編集</h2>
+
+<% if @user.errors.any? %>
+  <div class="error-box">
+    <ul>
+      <% @user.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @user, url: update_profile_user_path(@user), local: true, multipart: true do |f| %>
+
+  <div>
+    <%= f.label :name, "名前" %>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.label :image, "プロフィール画像" %>
+    <%= f.file_field :image %>
+  </div>
+
+  <% if @user.image_name.present? %>
+    <div>
+      <%= image_tag "/uploads/users/#{@user.image_name}", width: 120 %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :introduction, "自己紹介" %>
+    <%= f.text_area :introduction %>
+  </div>
+
+  <div>
+    <%= f.submit "更新" %>
+  </div>
+
+<% end %>

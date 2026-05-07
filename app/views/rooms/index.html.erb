@@ -1,6 +1,6 @@
-<h2>施設一覧</h2>
+<h2 class="page-title">施設一覧</h2>
 
-<div class="mb-3">
+<div class="card">
   <%= form_with url: search_rooms_path, method: :get, local: true do %>
     <div>
       <%= select_tag :area,
@@ -8,24 +8,36 @@
         include_blank: "エリアを選択" %>
     </div>
 
-    <div class="mt-2">
+    <div>
       <%= text_field_tag :keyword, params[:keyword], placeholder: "施設名・施設詳細で検索" %>
     </div>
 
-    <div class="mt-2">
+    <div>
       <%= submit_tag "検索" %>
     </div>
   <% end %>
 </div>
 
-<p><%= link_to "施設登録", new_room_path %></p>
+<div class="page-links">
+  <%= link_to "施設登録", new_room_path %>
+</div>
 
-<% @rooms.each do |room| %>
-  <div>
-    <h3><%= link_to room.name, room_path(room) %></h3>
-    <p><%= room.description %></p>
-    <p>¥<%= room.price %>/日</p>
-    <p><%= room.created_at.strftime("%Y/%m/%d") %></p>
+<% if @rooms.any? %>
+  <div class="room-list">
+    <% @rooms.each do |room| %>
+      <div class="room-card">
+        <p class="card-title">
+          <%= link_to room.name, room_path(room) %>
+        </p>
+
+        <p><%= room.description %></p>
+        <p>¥<%= room.price %>/日</p>
+        <p><%= room.created_at.strftime("%Y/%m/%d") %></p>
+      </div>
+    <% end %>
   </div>
-  <hr>
+<% else %>
+  <div class="card">
+    <p>施設がありません</p>
+  </div>
 <% end %>

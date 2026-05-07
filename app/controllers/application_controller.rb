@@ -10,4 +10,10 @@ class ApplicationController < ActionController::Base
   def logged_in?
     current_user.present?
   end
+
+  def authenticate_user
+    return if current_user
+
+    redirect_to login_path, alert: "ログインしてください"
+  end
 end
