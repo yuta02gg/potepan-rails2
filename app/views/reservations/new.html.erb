@@ -1,0 +1,33 @@
+<h2>予約登録</h2>
+
+<% if @reservation.errors.any? %>
+  <div class="error-box">
+    <ul>
+      <% @reservation.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<p><%= @room.name %></p>
+<p>¥<%= @room.price %>/日</p>
+
+<%= form_with model: [@room, @reservation], url: confirm_room_reservations_path(@room), local: true do |f| %>
+  <div>
+    <%= f.label :check_in, "チェックイン" %>
+    <%= f.date_field :check_in %>
+  </div>
+
+  <div>
+    <%= f.label :check_out, "チェックアウト" %>
+    <%= f.date_field :check_out %>
+  </div>
+
+  <div>
+    <%= f.label :people, "人数" %>
+    <%= f.number_field :people %>
+  </div>
+
+  <%= f.submit "確認画面へ" %>
+<% end %>

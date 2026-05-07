@@ -2,8 +2,10 @@
 <html>
   <head>
     <title><%= content_for(:title) || "Potepan Rails2" %></title>
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -13,10 +15,99 @@
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
+
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
   </head>
 
   <body>
-    <%= yield %>
+    <header>
+      <nav>
+        <%= link_to "宿泊アプリ", root_path %>
+
+        <% if current_user %>
+
+          <%= link_to "施設一覧", rooms_path %>
+
+          <%= link_to "予約一覧", reservations_path %>
+
+          <div class="user-menu">
+
+            <div class="user-menu-button" id="user-menu-button">
+
+              <% if current_user.image_name.present? %>
+
+                <%= image_tag "/uploads/users/#{current_user.image_name}", class: "header-avatar" %>
+
+              <% else %>
+
+                <%= image_tag "/uploads/users/default-avatar-7a6cbfd7993e89f24bfc888f4a035a83c6f1428b8bdc47eed9095f2799a40153.png", class: "header-avatar" %>
+
+              <% end %>
+
+              <span><%= current_user.name %></span>
+
+            </div>
+
+            <div class="user-dropdown-menu" id="user-dropdown-menu">
+
+              <%= link_to "マイページ", user_path(current_user) %>
+
+              <%= link_to "アカウント編集", edit_user_path(current_user) %>
+
+              <%= link_to "プロフィール編集", edit_profile_user_path(current_user) %>
+
+              <%= link_to "施設登録", new_room_path %>
+
+              <%= button_to "ログアウト", logout_path, method: :delete %>
+
+            </div>
+
+          </div>
+
+        <% else %>
+
+          <%= link_to "ログイン", login_path %>
+
+          <%= link_to "新規登録", new_user_path %>
+
+        <% end %>
+
+      </nav>
+    </header>
+
+    <main>
+      <%= yield %>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+
+        const button = document.getElementById("user-menu-button");
+        const dropdown = document.getElementById("user-dropdown-menu");
+
+        if (!button || !dropdown) return;
+
+        button.addEventListener("click", function (e) {
+
+          e.stopPropagation();
+
+          dropdown.classList.toggle("active");
+
+        });
+
+        document.addEventListener("click", function (e) {
+
+          if (
+            !dropdown.contains(e.target) &&
+            !button.contains(e.target)
+          ) {
+            dropdown.classList.remove("active");
+          }
+
+        });
+
+      });
+    </script>
+
   </body>
 </html>

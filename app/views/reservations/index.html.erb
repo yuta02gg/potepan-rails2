@@ -1,0 +1,54 @@
+<h2>予約一覧</h2>
+
+<% @reservations.each do |reservation| %>
+
+  <div class="room-card">
+
+    <% if reservation.room.image_name.present? %>
+
+      <%= image_tag "/uploads/rooms/#{reservation.room.image_name}", width: 300 %>
+
+    <% else %>
+
+      <%= image_tag "/uploads/rooms/default-room.png", width: 300 %>
+
+    <% end %>
+
+    <h3>
+      <%= reservation.room.name %>
+    </h3>
+
+    <p>
+      <%= reservation.room.description %>
+    </p>
+
+    <p>
+      合計料金：
+      ¥<%= reservation.room.price * reservation.people * (reservation.check_out - reservation.check_in).to_i %>
+    </p>
+
+    <p>
+      チェックイン：
+      <%= reservation.check_in.strftime("%Y/%m/%d") %>
+    </p>
+
+    <p>
+      チェックアウト：
+      <%= reservation.check_out.strftime("%Y/%m/%d") %>
+    </p>
+
+    <p>
+      人数：
+      <%= reservation.people %>人
+    </p>
+
+    <p>
+      予約確定日時：
+      <%= reservation.created_at.strftime("%Y/%m/%d %H:%M") %>
+    </p>
+
+  </div>
+
+  <hr>
+
+<% end %>

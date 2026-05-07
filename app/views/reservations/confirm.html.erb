@@ -1,0 +1,18 @@
+<h2>予約確認</h2>
+
+<p>施設名: <%= @room.name %></p>
+<p>チェックイン: <%= @reservation.check_in.strftime("%Y/%m/%d") %></p>
+<p>チェックアウト: <%= @reservation.check_out.strftime("%Y/%m/%d") %></p>
+<p>宿泊日数: <%= @days %>日</p>
+<p>人数: <%= @reservation.people %>人</p>
+<p>合計金額: ¥<%= @total_price %></p>
+
+<%= form_with model: [@room, @reservation], local: true do |f| %>
+  <%= f.hidden_field :check_in %>
+  <%= f.hidden_field :check_out %>
+  <%= f.hidden_field :people %>
+
+  <%= f.submit "予約を確定する" %>
+<% end %>
+
+<p><%= link_to "戻る", new_room_reservation_path(@room) %></p>
